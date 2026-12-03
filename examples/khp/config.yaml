@@ -1,0 +1,34 @@
+run_id: khp_pp_10_0
+inputs_dir: khp/inputs
+outputs_dir: ../outputs
+shared_cache_dir: ../outputs/cache
+skills_dir: ../skills
+calculation_backends: [gaussian, xtb]
+gaussian:
+  command: g16
+  threads: 8
+  memory: 12GB
+xtb:
+  method: GFN2-xTB
+  threads: 4
+scheduler_type: slurm
+slurm:
+  account: YOUR_SLURM_ACCOUNT
+  conda_env: atlas-molecular
+  default_time_limit: "01:00:00"
+resource_caps:
+  ntasks_per_node: 16
+budget:
+  total_cpu_hours: 100
+extra_instructions: |-
+  Find and validate a chemically meaningful reaction pathway connecting the supplied reactant and product structures.
+
+  Use xTB for semiempirical calculations and Gaussian 16 for all DFT work, including geometry and saddle optimization, vibrational frequencies, IRC, and IRC endpoint relaxation. Use B3LYP/6-31+G* for the final pathway and its validation.
+
+  A recommended starting workflow is endpoint preparation/relaxation, a GFN2-xTB growing-string search, and Gaussian saddle refinement. If unsuccessful, diagnose the problem and adapt your approach within the overall compute budget.
+
+  Seek a simple, chemically meaningful connection. An unintended saddle from a local search or an apparent minimum in an NEB energy profile does not, by itself, establish that the requested reaction requires additional steps. Consider improving the overall path or saddle initialization rather than automatically subdividing the search. Avoid multiplying subsearches for minor rearrangements that do not materially advance the connection. Retain genuine intermediates and necessary conformational steps when supported by the calculations.
+
+  Among credible pathways found, prefer lower Gibbs activation free energies using consistent theory and explicit energy references; when barriers are comparable, favor the simpler pathway. Report both electronic activation energies and Gibbs activation free energies at 298.15 K and 1 atm. Use chemical and kinetic significance to judge which steps matter.
+
+  Validate every reported saddle: require exactly one significant imaginary frequency using the 80 cm^-1 significance threshold and a mode consistent with the claimed step. For this task, perform native Gaussian IRC in both directions for every accepted saddle, including those found using NEB. Confirm the adjacent minima and, for a multistep pathway, establish the complete connection between the original endpoints. Report the pathway, barriers, and supporting evidence.

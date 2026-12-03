@@ -1,0 +1,23 @@
+run_id: oc20neb_dissociation_143
+inputs_dir: oc20neb/inputs
+outputs_dir: ../outputs
+shared_cache_dir: ../outputs/cache
+skills_dir: ../skills
+calculation_backend: vasp
+vasp:
+  pseudopotential_library: /path/to/pbe_paw_library
+  executable: vasp_std
+scheduler_type: slurm
+slurm:
+  account: YOUR_SLURM_ACCOUNT
+  conda_env: atlas
+  default_time_limit: "04:00:00"
+resource_caps:
+  ntasks_per_node: 32
+budget:
+  total_cpu_hours: 1000
+extra_instructions: |-
+  Find the transition state for this surface catalysis reaction using VASP. The input folder contains the unrelaxed endpoints.
+  For compatibility with benchmark results, try to use 8 active NEB images, i.e. 10 total images including fixed endpoints if possible, but you are free to change this if required. Also keep VASP settings as: RPBE (GGA = RP), PBE PAW potentials, ISIF = 0, ISYM = 0, LREAL = Auto, SYMPREC = 1e-10, no IVDW / van der Waals correction, and no spin-polarization (always use ISPIN=1).
+  While intermediate / warm up / coarse steps can use lower ENCUT, convergence criteria, and KPOINTS, please make sure the final TS and endpoints are computed at an ENCUT = 350 eV. Prefer IOPT = 3 for NEB steps for stable convergence. For NEBs, a force convergence of upto 0.05 eV / A (or higher) is sufficient, no need to go tighter than that.
+  For KPOINTS, prefer a fixed Monkhorst-Pack grid of 2 2 1 for the final high accuracy settings. Use the same mesh across all high accuracy calculation steps for a given system so energies stay comparable

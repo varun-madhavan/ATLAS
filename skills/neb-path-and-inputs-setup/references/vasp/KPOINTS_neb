@@ -1,0 +1,10 @@
+Automatic k-mesh — NEB surface slab
+0
+Monkhorst-Pack
+  2  2  1
+  0  0  0
+# Must be identical to the GO steps for IS and FS.
+# Changing the k-mesh between GO and the final NEB step puts endpoints and
+# saddle point on different potential energy surfaces, invalidating the barrier.
+# Canonical mesh definition: local copy of the shared 2×2×1 surface-slab mesh;
+# all KPOINTS files across skills use the same values.

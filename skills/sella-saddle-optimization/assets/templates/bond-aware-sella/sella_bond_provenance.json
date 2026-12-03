@@ -1,0 +1,45 @@
+{
+  "algorithm_version": "arkimede-ba-sella-3024e680",
+  "index_convention": "poscar_zero_based",
+  "reviewed": false,
+  "selection_rationale": "replace with a case-specific rationale",
+  "endpoints": {
+    "initial": {
+      "path": "bond_endpoint_initial.vasp",
+      "sha256": "replace with the endpoint SHA-256"
+    },
+    "final": {
+      "path": "bond_endpoint_final.vasp",
+      "sha256": "replace with the endpoint SHA-256"
+    }
+  },
+  "mapping": {
+    "method": "replace with the mapping method",
+    "version": "replace with the mapping-method version",
+    "initial_to_final": [0, 1],
+    "ambiguous": true,
+    "reviewed": false,
+    "rationale": "replace with the mapping review rationale"
+  },
+  "atom_roles": [
+    {
+      "atom_index": 0,
+      "role": "adsorbate_or_reactant",
+      "source": "replace with the authoritative source",
+      "rationale": "replace with the role rationale"
+    },
+    {
+      "atom_index": 1,
+      "role": "adsorbate_or_reactant",
+      "source": "replace with the authoritative source",
+      "rationale": "replace with the role rationale"
+    }
+  ],
+  "selected_bonds": [
+    {
+      "provenance_id": "replace-with-provenance-id",
+      "atom_indices": [0, 1],
+      "change": "break"
+    }
+  ]
+}

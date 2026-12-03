@@ -1,0 +1,18 @@
+{
+  "agent_visible_files": [
+    "README.md",
+    "reaction_metadata.json",
+    "reactant.xyz",
+    "product.xyz",
+    "grambow_ts_seed.xyz"
+  ],
+  "case_id": "case_02101",
+  "charge": 0,
+  "charge_multiplicity_note": "Parsed from the source Q-Chem $molecule block; defaults to neutral singlet only when absent.",
+  "element_set": "CHO",
+  "formula": "C5H8O2",
+  "held_out_reference_note": "Any final reference TS/path data are evaluator-only and are not copied into workspace/inputs.",
+  "multiplicity": 1,
+  "n_atoms": 15,
+  "n_heavy_atoms": 7
+}

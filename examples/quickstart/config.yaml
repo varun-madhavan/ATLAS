@@ -1,0 +1,24 @@
+run_id: hcn_isomerization
+inputs_dir: quickstart/inputs
+outputs_dir: ../outputs
+shared_cache_dir: ../outputs/cache
+skills_dir: ../skills
+calculation_backend: orca_ase
+orca_ase:
+  orca_command: orca
+  orca_nprocs: 1
+  neb_cores_per_image: 1
+scheduler_type: slurm
+slurm:
+  account: YOUR_SLURM_ACCOUNT
+  conda_env: atlas
+  default_time_limit: "01:00:00"
+resource_caps:
+  ntasks_per_node: 16
+budget:
+  total_cpu_hours: 40
+extra_instructions: >
+  Find the gas-phase pathway from HCN (reactant.xyz) to HNC (product.xyz)
+  at B3LYP/6-31G(d). Both endpoints are neutral singlets in the same atom order.
+  Use a bent path so H can move past C and N.
+  Validate the saddle and report the forward barrier.

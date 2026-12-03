@@ -1,0 +1,63 @@
+run_id: ts1x_rxn5098
+inputs_dir: ts1x/inputs
+outputs_dir: ../outputs
+shared_cache_dir: ../outputs/cache
+skills_dir: ../skills
+calculation_backend: orca_ase
+orca_ase:
+  orca_command: orca
+  orca_nprocs: 1
+  neb_cores_per_image: 2
+scheduler_type: slurm
+slurm:
+  account: YOUR_SLURM_ACCOUNT
+  conda_env: atlas
+  default_time_limit: "12:00:00"
+resource_caps:
+  ntasks_per_node: 16
+budget:
+  total_cpu_hours: 400
+extra_instructions: |
+  Molecular ORCA/ASE TS-search instructions:
+
+  Use the files in workspace/inputs as the source structures for this run.
+  The input bundle contains reactant.xyz, product.xyz, grambow_ts_seed.xyz,
+  reaction_metadata.json, and README.md. grambow_ts_seed.xyz is an initial
+  guess TS that may be incorrect, so use it only as optional path-initialization
+  guidance for this benchmark. Do not treat it as a final validated transition
+  state.
+
+  Use ORCA/ASE with omegaB97x/6-31G(d) functional as consistently as the local ORCA
+  environment accepts. Keep method, basis, charge, multiplicity, SCF settings, and
+  convergence settings consistent across endpoint optimization, NEB/CI-NEB,
+  optional dimer refinement, and vibrational frequency analysis.
+
+  Use the charge and multiplicity stated in workspace/inputs/reaction_metadata.json.
+  If no source metadata overrides it, use charge 0 and multiplicity 1.
+
+  Relax reactant and product endpoints first with ASE BFGS: alpha = 70,
+  maxstep = 0.03 Angstrom, and endpoint force threshold = 0.01 eV/Angstrom.
+
+  Build an initial_path.xyz from the relaxed endpoints and grambow_ts_seed.xyz as
+  two IDPP-minimized segments: reactant -> TS seed and TS seed -> product. For the
+  standard setup, use 8 active/moving NEB images, i.e. 10 images including fixed
+  endpoints, and record this convention clearly in the driver summary. For
+  NEB/CI-NEB jobs, submit jobs with calculation_type = "neb". Declare the chosen
+  moving-image count in the driver as an integer N_ACTIVE_IMAGES constant. The ORCA
+  backend will allocate 2 ORCA processes per active image. For the standard 8
+  active images, that means a 16-core job and %pal nprocs 2 per image. For
+  single-structure endpoint, dimer, and vibrational frequency jobs, use
+  calculation_type = "endpoint", "dimer", or "frequency" respectively; these use
+  the configured 1-core ORCA default. Use spring constant 0.1 eV/Angstrom^2.
+
+  Run regular NEB first until the maximum perpendicular NEB force is below
+  0.5 eV/Angstrom, then turn on climbing image and converge CI-NEB until the
+  maximum perpendicular force is below 0.05 eV/Angstrom.
+
+  Run the standard workflow above first. Only if the path does not converge or is
+  chemically suspect may you apply corrective interventions within the configured
+  compute budget. Always verify a final TS candidate with a full-molecule
+  vibrational frequency analysis at the same method/basis. Accept a TS only if
+  there is exactly one significant imaginary mode and the mode is consistent with
+  the endpoint reaction coordinate. If the path is chemically invalid or
+  unphysical, discard it with a clear rationale rather than forcing convergence.

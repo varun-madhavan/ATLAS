@@ -1,0 +1,58 @@
+# INCAR template for NEB — Phase 1 (Coarse)
+#
+# Use cheaper settings to let all images relax toward the minimum-energy path
+# before tightening in the refined phase. Restart phase 2 from the converged
+# phase 1 geometries — do not start from scratch.
+#
+# Adjust any parameter for your specific system. Add LDAU, MAGMOM, IVDW, etc.
+# as needed.
+# Common electronic structure tags documented in skills/vasp-references/references/INCAR_common_tags.md.
+
+SYSTEM  = neb_coarse               # free-text label
+
+# --- Functional ---
+GGA     = RP       # RPBE functional is a good default
+
+# --- Electronic structure ---
+ENCUT   = 250      # reduced cutoff (eV) to lower cost; will be raised in phase 2
+EDIFF   = 1E-4     # looser electronic convergence (eV) — tighten in phase 2
+PREC    = Normal
+ALGO    = Fast     # electronic minimisation algorithm; Fast is a reasonable default; if SCF fails/stalls with an RMM-DIIS issue, retry with Normal
+ISMEAR  = 0        # Gaussian smearing
+SIGMA   = 0.05     # smearing width (eV)
+ISPIN   = 1        # spin polarisation: 1 = off (recommended: 1)
+ISTART  = 1        # read WAVECAR if available
+ISYM    = 0        # symmetry off — required for surface slabs
+
+# --- NEB settings (VTST) ---
+IMAGES  = 6        # number of intermediate images (excluding endpoints). 6 images is a good default / starting point.
+IBRION  = 3        # ionic update managed by VTST
+POTIM   = 0        # step size controlled by VTST optimizer (must be 0 with IOPT)
+IOPT    = 3        # VTST Quick-Min optimizer (recommended over other options)
+NSW     = 300      # max ionic steps; increase if path needs more steps to converge
+LCLIMB  = .TRUE.   # climbing-image NEB: pushes highest-energy image to exact saddle
+SPRING  = -5.0     # spring constant between images (eV/Å²); negative = DNEB convention
+EDIFFG  = -0.1     # force convergence threshold (eV/Å) — looser for coarse phase
+ICHAIN  = 0        # 0 = NEB mode (vs 2 = dimer)
+MAXMOVE = 0.2      # maximum ionic movement per step (Å)
+
+# --- Real-space projection ---
+LREAL   = Auto     # recommended for large supercells; set to .FALSE. for small cells
+
+# --- Mixing ---
+LMAXMIX = 4        # max angular momentum for charge density mixing.
+                   # 2 for s/p-block only systems, 4 for d-block, 6 for f-block.
+
+# --- Dispersion correction ---
+IVDW    = 12       # Grimme D3 with Becke-Johnson damping
+
+# --- Dipole correction (slab calculations) ---
+LDIPOL  = .TRUE.
+IDIPOL  = 3        # dipole correction along z (perpendicular to slab)
+DIPOL   = x y z   # slab center of mass in fractional coords; compute with
+                   # compute_dipol() from skills/vasp-references/references/incar_utils.py
+
+# --- Output ---
+LWAVE   = .FALSE.
+LCHARG  = .FALSE.
+NWRITE  = 2

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sella Saddle Optimization"
+  short_description: "Choose and prepare reviewed Sella saddle searches."
+  default_prompt: "Use $sella-saddle-optimization to choose and prepare a supported Sella saddle-optimization attempt, then interpret its structured output without treating convergence as transition-state validation."

@@ -1,0 +1,11 @@
+Automatic k-mesh — GO surface slab
+0
+Monkhorst-Pack
+  2  2  1
+  0  0  0
+# Recommended starting point for surface slab calculations (heterogeneous catalysis).
+# The 1 in the third direction reflects the vacuum gap — no periodicity along z.
+# Increase to 3 3 1 or higher for electronic structure or adsorption energies that
+# require better k-space sampling. Keep this mesh identical to the final TS finding NEB
+# or dimer steps to make sure that the identified TS and the endpoints lie on the same 
+# potential energy surface.

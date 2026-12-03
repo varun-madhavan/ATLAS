@@ -1,0 +1,61 @@
+# INCAR template for Dimer Calculation
+#
+# Use when a NEB path is unavailable or when refining a saddle-point guess
+# locally. Requires a MODECAR file with the initial dimer direction vector.
+#
+# ENCUT and KPOINTS must match the GO and NEB steps so that all energies
+# are on the same potential energy surface.
+#
+# Adjust any parameter for your specific system.
+# Common electronic structure tags documented in skills/vasp-references/references/INCAR_common_tags.md.
+
+SYSTEM  = dimer_ts_search          # free-text label
+
+# --- Functional ---
+GGA     = RP       # RPBE functional is a good default
+
+# --- Electronic structure ---
+ENCUT   = 350      # must match GO and NEB steps
+EDIFF   = 1E-6     # tight convergence — dimer needs accurate forces at each step
+PREC    = Normal
+ALGO    = Fast     # electronic minimisation algorithm; Fast is a reasonable default; if SCF fails/stalls with an RMM-DIIS issue, retry with Normal
+ISMEAR  = 0        # Gaussian smearing
+SIGMA   = 0.05     # smearing width (eV)
+ISPIN   = 1        # spin polarisation: 1 = off
+ISTART  = 1        # read WAVECAR if available
+ISYM    = 0        # symmetry off — required for surface slabs
+
+# --- Ionic relaxation (VTST dimer) ---
+IBRION  = 3        # ionic update controlled by VTST; dimer driver handles steps
+POTIM   = 0        # step size managed by VTST optimizer (must be 0 with IOPT)
+IOPT    = 2        # VTST conjugate-gradient optimizer (documented recommendation)
+EDIFFG  = -0.05    # force convergence threshold (eV/Å)
+NSW     = 500      # force-evaluation budget; rotations consume multiple evaluations
+
+# --- VTST dimer method ---
+ICHAIN  = 2        # select the VTST dimer method
+DdR     = 0.005    # dimer separation (Å); increase toward 0.01 only for noisy forces
+DRotMax = 4        # maximum rotations per translation; always set explicitly
+DFNMin  = 0.01     # below this rotational force, do not rotate
+DFNMax  = 1.0      # stop rotating below this force after any required rotation
+
+# --- Real-space projection ---
+LREAL   = Auto
+
+# --- Mixing ---
+LMAXMIX = 4        # max angular momentum for charge density mixing.
+                   # 2 for s/p-block only systems, 4 for d-block, 6 for f-block.
+
+# --- Dispersion correction ---
+IVDW    = 12       # Grimme D3 with Becke-Johnson damping
+
+# --- Dipole correction (slab calculations) ---
+LDIPOL  = .TRUE.
+IDIPOL  = 3        # dipole correction along z (perpendicular to slab)
+DIPOL   = x y z   # slab center of mass in fractional coords; compute with
+                   # compute_dipol() from skills/vasp-references/references/incar_utils.py
+
+# --- Output ---
+LWAVE   = .FALSE.
+LCHARG  = .FALSE.
+NWRITE  = 2

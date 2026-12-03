@@ -1,0 +1,1 @@
+Find the pathway connecting reactant.xyz and product.xyz. Whole-system charge is 0 and multiplicity is 1. Preserve the supplied atom correspondence when interpreting the reaction. Use reaction_metadata.json for input paths and electronic state; preserve original files and write relaxed geometries separately.

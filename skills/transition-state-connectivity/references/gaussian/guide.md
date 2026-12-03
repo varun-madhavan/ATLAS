@@ -1,0 +1,7 @@
+# Gaussian molecular validation
+
+Use independent native Gaussian IRC branches from the same frequency-characterized TS/Hessian, then relax and identify their adjacent minima. An explicit task IRC requirement also applies to NEB-derived candidates. Molecular endpoint identity can accept different conformers of the intended molecule; use atom correspondence, bond topology/fragment identity, stereochemistry and chemical inspection. Mapped Cartesian distance is corroborating evidence, not a universal rejection threshold. Between multistep segments preserve actual conformers and account for meaningful conformational barriers: equal connectivity alone does not fill a missing segment.
+
+Load `gaussian-references` and read `references/guide.md` from its loaded directory for native frequency/thermochemistry, checkpoint provenance, both IRC directions, branch continuation and reference-state conventions. Copy/adapt its `gaussian_driver_utils.py` helpers. Preserve raw logs, modes, checkpoints, branch geometries and final minima as evidence. These are agent-side diagnostics, not an external acceptance gate.
+
+For distance-inferred bond/fragment and rigid-fit diagnostics without a Cartesian rejection cutoff, copy/adapt `../molecular/molecular_identity.py`. Its graph match is not a stereochemical or electronic-state verdict; inspect the explicitly unassessed properties before identifying a molecular endpoint.

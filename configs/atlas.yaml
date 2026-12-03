@@ -1,0 +1,45 @@
+run_id: vasp_search
+timezone: America/Detroit
+inputs_dir: inputs
+outputs_dir: outputs
+shared_cache_dir: outputs/cache
+skills_dir: skills
+sandbox_network: false
+calculation_backend: vasp
+scheduler_type: slurm
+
+vasp:
+  pseudopotential_library: pseudos
+  executable: vasp_std
+  ncore_target: 8
+  cache_enabled: true
+
+agents:
+  core:
+    model: gpt-5.4
+    reasoning_effort: high
+    verbosity: high
+    max_turns: 40
+
+slurm:
+  account: YOUR_ACCOUNT
+  modules:
+    - vasp
+  mpi_launcher: mpirun
+  cpus_per_task: 1
+  memory: 120G
+  conda_env: atlas
+  default_time_limit: "12:00:00"
+  poll_minutes: 30
+
+resource_caps:
+  max_jobs_per_batch: 8
+  max_active_jobs_per_run: 16
+  max_recovery_turns: 3
+  nodes: 1
+  ntasks_per_node: 128
+  max_time_limit: "12:00:01"
+
+budget:
+  total_cpu_hours: 10000
+  hard_refusal_multiplier: 1.5

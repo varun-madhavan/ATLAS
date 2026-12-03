@@ -1,0 +1,4 @@
+interface:
+  display_name: "Report Final Success"
+  short_description: "Standardize flexible ATLAS success details"
+  default_prompt: "Use $report-final-success to prepare a complete, flexible final_success report."

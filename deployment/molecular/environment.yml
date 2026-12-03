@@ -1,0 +1,17 @@
+name: atlas-molecular
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  # Pinned pyGSM imports pkg_resources, removed by setuptools 82.
+  - python=3.12
+  - pip
+  - ase
+  - setuptools=78.1.1
+  - xtb=6.7.1
+  - xtb-python=22.1
+  - pip:
+      - sella==2.6.0
+      - jax==0.6.2
+      - jaxlib==0.6.2
+      - pyGSM @ git+https://github.com/ZimmermanGroup/pyGSM.git@1b4d5a5557a61adc6a3df7405d6b7255b1fa4865

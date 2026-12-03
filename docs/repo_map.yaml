@@ -1,0 +1,160 @@
+version: 10
+project_goal: "ATLAS sandbox-first transition-state searches with per-job VASP, VASP/ASE (including UMA), ORCA/ASE, Gaussian and xTB backends; SLURM and optional external scheduling."
+
+canonical_docs:
+  onboarding:
+    - README.md
+    - examples/README.md
+    - docs/extensions.md
+  architecture:
+    - docs/atlas_architecture.md
+    - docs/atlas_contracts.md
+    - docs/runtime_code_flow.md
+  verification:
+    - scripts/agent_preflight.py
+
+entrypoints:
+  atlas_cli:
+    - run_atlas.py
+
+core_workflows:
+  - name: atlas_agent_loop
+    summary: "Durable sandbox core agent returns typed runtime actions; orchestrator coordinates calculation backend and scheduler effects."
+  - name: atlas_monitor_loop
+    summary: "Monitor polls scheduler/cache terminal state and restarts ATLAS when a batch resume condition is met."
+  - name: atlas_skill_library
+    summary: "Repo-local skills provide scientific method knowledge and calculator helper references."
+
+components:
+  - name: atlas_core_agent
+    key_paths:
+      - atlas/core/invoke.py
+      - atlas/core/schema.py
+      - atlas/core/prompts/instructions.md
+    depends_on:
+      - atlas_agent_wrapper
+      - skills
+
+  - name: atlas_agent_wrapper
+    key_paths:
+      - atlas/agent_wrapper.py
+      - atlas/core/sandbox_filesystem.py
+      - atlas/utils/sandbox_files.py
+    depends_on: []
+
+  - name: atlas_scheduler
+    key_paths:
+      - atlas/scheduler/base.py
+      - atlas/scheduler/slurm.py
+      - atlas/scheduler/__init__.py
+    depends_on: []
+    read_first:
+      - atlas/scheduler/base.py
+      - atlas/scheduler/slurm.py
+    notes: >
+      Abstract job-scheduler contract (JobScheduler ABC, JobState enum, state sets,
+      submission/monitor contract) with SLURM as the default backend.
+      Covers job submission, state query, cancellation, CPU accounting, and
+      polling lifecycle (arm/disarm). To add a new backend implement JobScheduler
+      and register it in get_scheduler().
+
+  - name: atlas_calculation_backends
+    key_paths:
+      - atlas/calculation_backends/base.py
+      - atlas/calculation_backends/types.py
+      - atlas/calculation_backends/molecular.py
+      - atlas/calculation_backends/vasp_ase/backend.py
+      - atlas/calculation_backends/__init__.py
+      - atlas/calculation_backends/orca_ase/backend.py
+      - atlas/calculation_backends/vasp/backend.py
+      - atlas/calculation_backends/vasp/inputs.py
+      - atlas/calculation_backends/vasp/cache.py
+    depends_on:
+      - atlas_scheduler
+    read_first:
+      - atlas/calculation_backends/base.py
+      - atlas/calculation_backends/types.py
+      - atlas/calculation_backends/orca_ase/backend.py
+      - atlas/calculation_backends/vasp/backend.py
+    notes: >
+      CalculationBackend owns calculator-specific input readiness, cache identity,
+      resource/launch specs, sandbox additions, output retention, and optional
+      accounting fallbacks. The orchestrator calls the abstraction but does not
+      hard-code calculator-specific validation rules.
+
+  - name: atlas_orchestrator
+    key_paths:
+      - atlas/orchestrator/runner.py
+      - atlas/orchestrator/submission.py
+      - atlas/orchestrator/cache.py
+      - atlas/orchestrator/state.py
+      - atlas/orchestrator/schema.py
+      - atlas/orchestrator/accounting.py
+    depends_on:
+      - atlas_core_agent
+      - atlas_monitor
+      - atlas_scheduler
+      - atlas_calculation_backends
+
+  - name: atlas_monitor
+    key_paths:
+      - atlas/orchestrator/monitor.py
+    depends_on:
+      - atlas_orchestrator
+      - atlas_scheduler
+
+  - name: skills
+    key_paths:
+      - skills/
+      - skills/vasp-references/SKILL.md
+      - skills/vasp-ase-references/SKILL.md
+      - skills/vasp-ase-references/references/
+      - skills/orca-ase-references/SKILL.md
+      - skills/orca-ase-references/references/
+      - skills/gaussian-references/SKILL.md
+      - skills/xtb-references/SKILL.md
+      - skills/growing-string/SKILL.md
+    depends_on: []
+    notes: >
+      Method skills are organized by scientific step. Calculator-specific
+      implementation references live in vasp-references and
+      orca-ase-references; runtime backend/scheduler semantics live in the core
+      prompt and docs rather than a separate skill.
+
+state_artifacts:
+  input_bundle: "outputs/<run_id>/input_bundle/"
+  runtime_state: "outputs/<run_id>/artifacts/runtime_state.json"
+  agent_turns: "outputs/<run_id>/artifacts/agent_turns.jsonl"
+  job_batches: "outputs/<run_id>/artifacts/job_batches.jsonl"
+  job_records: "outputs/<run_id>/artifacts/job_records/*.json"
+  cache_events: "outputs/<run_id>/artifacts/cache_events.jsonl"
+  terminal_report: "outputs/<run_id>/artifacts/terminal_report.json"
+  execution_provenance: "outputs/<run_id>/artifacts/execution_provenance.jsonl"
+  accounting_summary: "outputs/<run_id>/artifacts/accounting_summary.json"
+  monitor_control: "outputs/<run_id>/.atlas_monitor/control.json"
+
+tests_by_subsystem:
+  docs:
+    - test/atlas/test_coding_agent_docs.py
+  config_and_actions:
+    - test/atlas/test_config_and_schema.py
+    - configs/examples/vasp_slurm.yaml
+    - configs/examples/orca_ase_slurm.yaml
+  runner_and_wrapper:
+    - test/atlas/test_runner_and_wrapper.py
+    - test/atlas/test_sandbox_filesystem.py
+  calculation_backends:
+    - test/atlas/test_orca_ase_backend.py
+    - test/atlas/test_multi_backend.py
+    - test/atlas/test_hybrid_backend.py
+    - test/atlas/test_vasp_ase_backend.py
+    - test/atlas/test_vasp_ase_calculator_factory.py
+    - test/atlas/test_mlip_evaluations.py
+  accounting:
+    - test/atlas/test_accounting.py
+  scheduler:
+    - test/atlas/test_scheduler.py
+  submission_cache_monitor:
+    - test/atlas/test_submission_cache_monitor.py
+  cli:
+    - test/atlas/test_cli.py

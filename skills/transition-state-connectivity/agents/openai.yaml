@@ -1,0 +1,4 @@
+interface:
+  display_name: "Transition-State Connectivity"
+  short_description: "Verify which minima a transition state connects"
+  default_prompt: "Use $transition-state-connectivity to verify the minima connected by this candidate transition state."

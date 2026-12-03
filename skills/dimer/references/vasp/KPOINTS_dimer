@@ -1,0 +1,10 @@
+Automatic k-mesh — Dimer surface slab
+0
+Monkhorst-Pack
+  2  2  1
+  0  0  0
+# Must be identical to the GO and NEB steps to keep all calculations on the
+# same potential energy surface. The dimer energy and barrier must be
+# comparable to those from NEB.
+# Canonical mesh definition: local copy of the shared 2×2×1 surface-slab mesh;
+# all KPOINTS files across skills use the same values.

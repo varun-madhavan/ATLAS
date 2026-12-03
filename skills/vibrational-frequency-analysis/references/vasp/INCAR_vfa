@@ -1,0 +1,54 @@
+# INCAR template for Vibrational Frequency Analysis (VFA)
+#
+# ENCUT and KPOINTS must match the GO and phase 2 NEB steps. Using different
+# settings here would put the VFA on a different PES and produce unreliable modes.
+#
+# Adjust parameters as needed.
+# Common electronic structure tags documented in skills/vasp-references/references/INCAR_common_tags.md.
+
+SYSTEM  = vibrational_frequency_analysis   # free-text label
+
+# --- Functional ---
+GGA     = RP       # RPBE functional is a good default
+
+# --- Electronic structure ---
+ENCUT   = 350      # must match GO and phase 2 NEB steps
+EDIFF   = 1E-6     # tight convergence essential for accurate force constants
+PREC    = Normal
+ALGO    = Fast     # electronic minimisation algorithm; Fast is a reasonable default; if SCF fails/stalls with an RMM-DIIS issue, retry with Normal
+ISMEAR  = 0        # Gaussian smearing
+SIGMA   = 0.05     # smearing width (eV)
+ISPIN   = 1        # spin polarisation: 1 = off (recommended: 1)
+ISTART  = 1        # read WAVECAR if available
+ISYM    = 0        # symmetry off — required for surface slabs
+
+# --- Vibrational analysis ---
+IBRION  = 5        # finite-difference force constants
+NSW     = 1        # only one "ionic step" — VASP uses it to trigger the FD loop
+NFREE   = 2        # displacements per atom: 2 = both ± directions (recommended)
+POTIM   = 0.015    # finite displacement magnitude (Å). Reduce to 0.01 when debugging
+                   # zero or multiple imaginary modes (see vfa-debugging Case 2).
+
+# --- Convergence ---
+EDIFFG  = -0.05    # not strictly used in IBRION=5 but good practice to set
+
+# --- Mixing ---
+LMAXMIX = 4        # max angular momentum for charge density mixing.
+                   # 2 for s/p-block only systems, 4 for d-block, 6 for f-block.
+
+# --- Dispersion correction ---
+IVDW    = 12       # Grimme D3 with Becke-Johnson damping
+
+# --- Dipole correction (slab calculations) ---
+LDIPOL  = .TRUE.
+IDIPOL  = 3        # dipole correction along z (perpendicular to slab)
+DIPOL   = x y z   # slab center of mass in fractional coords; compute with
+                   # compute_dipol() from skills/vasp-references/references/incar_utils.py
+
+# --- Real-space projection ---
+LREAL   = Auto
+
+# --- Output ---
+LWAVE   = .FALSE.
+LCHARG  = .FALSE.
+NWRITE  = 2

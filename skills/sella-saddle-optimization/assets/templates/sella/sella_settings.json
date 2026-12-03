@@ -1,0 +1,6 @@
+{
+  "variant": "regular",
+  "fmax_eV_A": 0.05,
+  "max_optimizer_steps": 500,
+  "max_force_evaluations": 500
+}

@@ -1,0 +1,29 @@
+# Native VASP intrinsic reaction coordinate (one direction)
+# Copy the final TS electronic-structure settings before use.
+
+SYSTEM = ts_connectivity_irc
+
+# Preserve all PES-defining settings from the final TS calculation:
+# GGA / METAGGA / LHFCALC / AEXX / HFSCREEN / LDAU*
+# ENCUT / PREC / KPOINTS
+# ISPIN / MAGMOM / NELECT
+# ISMEAR / SIGMA
+# IVDW
+# LDIPOL / IDIPOL / DIPOL
+
+EDIFF = 1E-6
+ISYM = 0
+ISIF = 2
+
+IBRION = 40
+IRC_DIRECTION = 1
+IRC_STOP = 20
+IRC_VNORM0 = 0.002
+IRC_DELTA0 = 0.0015
+IRC_MINSTEP = 0.025
+IRC_MAXSTEP = 3.0
+NSW = 5000
+
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+NWRITE = 2

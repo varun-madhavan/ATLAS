@@ -1,0 +1,14 @@
+{
+  "variant": "bond_aware",
+  "fmax_eV_A": 0.05,
+  "max_optimizer_steps": 500,
+  "max_force_evaluations": 500,
+  "target_bonds": [
+    {
+      "provenance_id": "replace-with-provenance-id",
+      "atom_indices": [0, 1],
+      "change": "break"
+    }
+  ],
+  "bond_provenance_file": "sella_bond_provenance.json"
+}
