@@ -5,8 +5,8 @@
 Finding transition states (TSs) is crucial for determining reaction mechanisms. However, computational methods for TS search are prone to convergence issues and other failure modes, requiring considerable manual debugging. Here we introduce ATLAS, an agentic system to reliably automate TS search. We show that ATLAS can find TSs where scripted workflows fail, achieving a 76.7% success rate on a script-failed subset of the OC20NEB surface catalysis dataset. As a case study, we demonstrate the use of ATLAS to investigate how cobalt surface termination changes the relative barriers of competing acetaldehyde decomposition pathways. Finally, we show that ATLAS is extendable to new chemistries: in a study of gas-phase ketohydroperoxide decomposition, ATLAS successfully establishes pathways for 77.0% of reactant-product pairs, exceeding the 41.6% success rate from a previously published scripted workflow. By autonomously addressing reaction-specific failures, ATLAS reduces the need for manual intervention and facilitates large-scale mechanistic studies and exploration of reaction networks.
 
 <p align="center">
-  <a href="docs/figures/atlas-architecture.png">
-    <img src="docs/figures/atlas-architecture.png" width="840" alt="ATLAS workflow linking endpoint geometries, the agent, and scheduled DFT calculations. The reaction on IrZn₃(111) has step barriers of 1.19 and 3.21 eV.">
+  <a href="docs/figures/atlas-architecture-irzn3.png">
+    <img src="docs/figures/atlas-architecture-irzn3.png" width="840" alt="ATLAS workflow linking endpoint geometries, the agent, and scheduled DFT calculations. The reaction on IrZn₃(111) has step barriers of 1.19 and 3.21 eV.">
   </a>
 </p>
 
