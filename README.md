@@ -6,11 +6,11 @@ Finding transition states (TSs) is crucial for determining reaction mechanisms. 
 
 <p align="center">
   <a href="docs/figures/atlas-architecture.png">
-    <img src="docs/figures/atlas-architecture.png" width="840" alt="ATLAS architecture showing the agent, scientific skills, calculator, scheduler, and the two barriers along the example reaction path.">
+    <img src="docs/figures/atlas-architecture.png" width="840" alt="ATLAS workflow linking endpoint geometries, the agent, and scheduled DFT calculations. The reaction on IrZn₃(111) has step barriers of 1.19 and 3.21 eV.">
   </a>
 </p>
 
-**Figure 1.** The agent uses workflow skills to plan calculations and check candidate transition states. In this example, hydrogen transfer on KCr₂S₄ proceeds through two transition states and a stable intermediate.
+**Figure 1.** The agent uses workflow skills to plan calculations and check candidate transition states. On IrZn₃(111), hydrogen adds to adsorbed C₂ to form C₂H. The C–C bond then breaks, leaving adsorbed CH and C.
 
 <p align="center">
   <a href="docs/figures/orchestration-loop.png">
